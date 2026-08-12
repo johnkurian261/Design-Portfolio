@@ -20,23 +20,12 @@ export function AboutSectionJK() {
         </p>
 
         {/* Education Card */}
-        <div className="border border-[#2A2E24] bg-[#171A15] rounded-lg p-5.5 space-y-3">
+        <div className="border border-[#2A2E24] bg-[#171A15] rounded-lg p-5 space-y-3">
           <div className="font-['Space_Grotesk'] font-semibold text-base sm:text-lg text-[#F0EDE4]">
             {education.school}
           </div>
           <div className="text-[#95917E] text-sm">
             {education.degree}
-          </div>
-          <div className="flex items-center gap-2.5 pt-2">
-            <div className="flex-1 h-1.5 bg-[#1D2118] rounded overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#B98F2C] to-[#E8B33D] rounded transition-all duration-1000"
-                style={{ width: `${education.cgpaPercentage}%` }}
-              />
-            </div>
-            <span className="font-mono text-xs text-[#E8B33D] font-semibold">
-              {education.cgpa}
-            </span>
           </div>
           <div className="text-[#95917E] text-xs font-mono pt-1">
             {education.year}
