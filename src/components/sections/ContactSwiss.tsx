@@ -52,7 +52,7 @@ export function ContactSwiss() {
                 John Kurian
               </h3>
               <p className="text-xs sm:text-sm font-mono text-[var(--text-muted)] tracking-wide">
-                Lead Visual Designer & Creative Technologist
+                Fourth-Year Data Science Student
               </p>
             </div>
 
@@ -197,10 +197,10 @@ export function ContactSwiss() {
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
                       {[
-                        'UI/UX Design & Architecture',
-                        'Brand Identity & Heraldry',
-                        'Takshak / Event Visual Direction',
-                        'Embedded IoT & Signal Tech',
+                        'Creative Design & Logo Assets',
+                        'Video Editing & Motion Cuts',
+                        'AI Tool Workflows & Prompts',
+                        'Side Project Collaboration',
                       ].map((type) => (
                         <button
                           type="button"

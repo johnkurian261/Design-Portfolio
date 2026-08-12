@@ -87,10 +87,10 @@ export function HeroSwiss({ onOpenResume }: HeroSwissProps) {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse" />
           <span className="text-[var(--text-primary)] font-bold tracking-widest">JOHN KURIAN</span>
-          <span className="hidden sm:inline text-[var(--text-muted)]">• PORTFOLIO ARCHIVE</span>
+          <span className="hidden sm:inline text-[var(--text-muted)]">• PORTFOLIO</span>
         </div>
         <div className="text-[var(--text-muted)] hidden sm:block font-mono text-[10px]">
-          [ COMPUTER SCIENCE & DESIGN ]
+          [ DATA SCIENCE & CREATIVE DESIGN ]
         </div>
       </div>
 
@@ -113,7 +113,7 @@ export function HeroSwiss({ onOpenResume }: HeroSwissProps) {
           className="px-3.5 py-1 rounded-full border border-[var(--border-hairline)] bg-[var(--glass-bg)] font-mono text-[10px] sm:text-xs text-[var(--text-secondary)] tracking-widest uppercase flex items-center gap-2 shadow-sm backdrop-blur-md"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)]" />
-          <span>CREATIVE TECHNOLOGIST & DESIGNER</span>
+          <span>FOURTH-YEAR DATA SCIENCE STUDENT</span>
         </motion.div>
 
         {/* Interactive 3D Typography Stage */}
@@ -275,9 +275,9 @@ export function HeroSwiss({ onOpenResume }: HeroSwissProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-xs sm:text-sm md:text-base text-[var(--text-muted)] font-mono tracking-widest uppercase text-center max-w-xl px-4"
+          className="text-xs sm:text-sm md:text-base text-[var(--text-muted)] font-mono tracking-widest uppercase text-center max-w-2xl px-4"
         >
-          CREATIVE TECHNOLOGIST & SYSTEMIC VISUAL DESIGNER
+          COMBINING TECHNOLOGY, CREATIVITY, DESIGN, AND ARTIFICIAL INTELLIGENCE
         </motion.p>
       </motion.div>
 
@@ -290,8 +290,8 @@ export function HeroSwiss({ onOpenResume }: HeroSwissProps) {
       >
         {/* Bottom-Left */}
         <div>
-          <span className="text-[var(--text-muted)]">DISCIPLINE: </span>
-          <span className="text-[var(--text-primary)] font-bold">UI/UX • BRAND • HARDWARE IOT</span>
+          <span className="text-[var(--text-muted)]">FOCUS: </span>
+          <span className="text-[var(--text-primary)] font-bold">DATA SCIENCE • CREATIVE DESIGN • AI</span>
         </div>
 
         {/* Bottom-Center Scroll Trigger */}
@@ -305,8 +305,8 @@ export function HeroSwiss({ onOpenResume }: HeroSwissProps) {
 
         {/* Bottom-Right */}
         <div className="self-end sm:self-auto">
-          <span className="text-[var(--text-muted)]">BASE: </span>
-          <span className="text-[var(--text-primary)]">MACE CS • KERALA (09°58'N 76°17'E)</span>
+          <span className="text-[var(--text-muted)]">LOCATION: </span>
+          <span className="text-[var(--text-primary)]">KERALA, INDIA</span>
         </div>
       </motion.div>
     </section>

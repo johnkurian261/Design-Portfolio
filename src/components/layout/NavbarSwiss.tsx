@@ -92,7 +92,7 @@ export function NavbarSwiss({
                   John Kurian
                 </span>
                 <span className="font-mono text-[9.5px] text-[var(--text-muted)] tracking-wider uppercase">
-                  Design Technologist
+                  Data Science & Design
                 </span>
               </motion.div>
             )}

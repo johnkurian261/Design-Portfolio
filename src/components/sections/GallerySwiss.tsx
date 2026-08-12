@@ -12,13 +12,13 @@ export function GallerySwiss() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-6">
           <div className="space-y-2 max-w-2xl">
             <span className="px-3.5 py-1 glass-pill font-bold">
-              VISUAL SPECIMENS & ARTWORKS
+              VISUAL SPECIMENS & DESIGN
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold uppercase font-['SF_Pro_Display','Inter',sans-serif] tracking-tight text-[var(--text-primary)]">
-              VISUAL EXPRESSION.
+              CREATIVE SPECIMENS.
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] font-['SF_Pro_Text','Inter',sans-serif] font-light">
-              Theyyam digital ritual folk art, brutalist poster typography, and parametric GIS data maps.
+              Logo designs in Illustrator, AI animations with Stable Diffusion, video edits, and Framer layouts.
             </p>
           </div>
 

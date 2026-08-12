@@ -1,38 +1,34 @@
-# John Kurian — Design Portfolio & Interactive Chime Curtain
+# John Kurian — Portfolio & Interactive Chime Curtain
 
-> Creative Technologist & Systemic Visual Designer  
-> Computer Science & Engineering • UI/UX Architecture • Embedded Signal Systems  
-> Live Experience: [johnkurian.design](http://localhost:3005)
-
----
-
-## 🌟 Highlights & Features
-
-- **風鈴 (Fūrin) Interactive Chime Curtain**:
-  - Parametric Japanese Pagoda Character Roof (`⛩ 天頂 ⛩`) with curved eaves and Kanji tiles.
-  - Hanging Verlet bead strands made of code tokens (`AI`, `ML`, `{}`, `<>`, `λ`, `∞`, `JS`, `TS`).
-  - Procedural Web Audio API glass wind chime sound synthesizer with Hirajoshi pentatonic tuning.
-  - 60–120 FPS high-performance offscreen canvas caching and batched rendering.
-- **Monumental Kinetic Brutalist Hero Stage**:
-  - Interactive 3D cursor-reactive typography with scroll velocity expansion.
-- **3D Swiper Coverflow Showcase**:
-  - Interactive case study drawer with color palettes, typography specimens, and engineering metrics.
-- **Visual Specimens & Takshak '25 Direction**:
-  - Automobile expo visual architecture with responsive crowd counter badge.
-- **Spring Editorial Accordion & Minimal Contact Form**:
-  - Interactive about, education, experience, and skills matrix.
-- **Mobile First Responsive Architecture**:
-  - Touch-optimized for iOS & Android devices.
+> Fourth-Year Data Science Student  
+> Technology • Creativity • Design • Artificial Intelligence  
+> Live Experience: [portfolio-kurian.vercel.app](https://portfolio-kurian.vercel.app)
 
 ---
 
-## 🛠 Tech Stack
+## 🌟 About John Kurian
 
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router, React 18, TypeScript)
-- **Styling**: Vanilla CSS Design Tokens & [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/) & HTML5 Canvas Physics
-- **Audio Synthesis**: Web Audio API (Hirajoshi / Insen Pentatonic Scale)
-- **Icons**: [Lucide React](https://lucide.dev/)
+I am a fourth-year Data Science student who enjoys combining technology, creativity, design, and artificial intelligence. I enjoy creative thinking and coming up with new, innovative ideas. Whenever I get an idea, I usually build it as a side project, experimenting with new technologies and learning by building.
+
+---
+
+## 🛠 Skills & Familiar Technologies
+
+- **Programming**: Python, Java, HTML, CSS, C
+- **Design & Media**: Adobe Photoshop, Adobe Illustrator, Adobe Premiere Pro, Canva, Blender, DaVinci Resolve, Framer
+- **Artificial Intelligence**: ChatGPT, Claude, Antigravity, Odyssey AI, Stable Diffusion, Local AI Models
+- **Prompt Engineering**: Writing prompts for AI models to build websites, animations, images, and creative applications
+- **Hobbies**: Cooking, Designing
+
+---
+
+## 🚀 Projects & Experience
+
+- **Telei Design Head (3rd Year)**: Joined the college design team and designed the official Telei logo in Adobe Illustrator.
+- **Lokha Inspired AI Animation**: Created an AI animation inspired by the movie *Lokha* using Stable Diffusion and AI tools.
+- **Side Projects in Antigravity**: Experimenting with AI, design, automation, interactive websites, and creative coding.
+- **Framer Web Layout Experiments**: Exploring visually appealing web design layouts in Framer.
+- **Video Editing**: Video editing and color cuts using Premiere Pro and DaVinci Resolve.
 
 ---
 
@@ -49,16 +45,9 @@ cd Design-Portfolio
 npm install
 ```
 
-### 3. Run the development server
+### 3. Run development server
 ```bash
 npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) (or `http://localhost:3005`) with your browser.
-
-### 4. Build for production
-```bash
-npm run build
 ```
 
 ---

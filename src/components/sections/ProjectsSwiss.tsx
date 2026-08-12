@@ -48,13 +48,13 @@ export function ProjectsSwiss() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--border-hairline)] pb-6">
           <div className="space-y-2 max-w-2xl">
             <span className="px-3.5 py-1 glass-pill font-bold">
-              FEATURED PROJECTS
+              CREATIVE & SIDE PROJECTS
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold uppercase font-['SF_Pro_Display','Inter',sans-serif] tracking-tight text-[var(--text-primary)]">
-              FEATURED WORKS.
+              PROJECTS & EXPERIMENTS.
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] font-['SF_Pro_Text','Inter',sans-serif] font-light">
-              Systemic brand identities, automobile event visual direction, and interactive embedded tools.
+              AI animations, logo designs, video edits, Framer layouts, and interactive side projects.
             </p>
           </div>
 
