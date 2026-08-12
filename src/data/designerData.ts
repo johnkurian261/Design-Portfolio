@@ -1,3 +1,16 @@
+export interface ArtworkItem {
+  id: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  year: string;
+  description: string;
+  technique: string;
+  colorPrimary: string;
+  colorSecondary: string;
+  aspect: string;
+}
+
 export interface DesignerProject {
   id: string;
   title: string;
@@ -11,6 +24,13 @@ export interface DesignerProject {
   summary: string;
   tools: string[];
   tags: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  challenge?: string;
+  process?: string;
+  outcome?: string;
+  colorPalette?: { name: string; hex: string }[];
+  typeSystem?: { role: string; font: string; sample: string }[];
   metrics?: { label: string; value: string }[];
 }
 
@@ -27,8 +47,17 @@ export const DESIGNER_DATA = {
   tagline: 'Combining technology, creativity, design, and artificial intelligence.',
   location: 'Kerala, India',
   email: 'johnkurian0823@gmail.com',
+  phone: '+91 94000 00000',
   github: 'https://github.com/johnkurian261',
+  linkedin: 'https://linkedin.com/in/johnkurian261',
+  artworks: [] as ArtworkItem[],
   status: 'Open to Learning & Opportunities',
+  heroStats: [
+    { label: 'Year', value: '4th Year', sub: 'B.Tech Undergrad' },
+    { label: 'Domain', value: 'Data Science', sub: 'Tech & Code' },
+    { label: 'Focus', value: 'AI & Design', sub: 'Prompt & Visual' },
+    { label: 'Projects', value: 'Live Apps', sub: 'Vercel & Git' },
+  ],
   education: {
     status: 'Fourth-Year Data Science Student',
     degree: 'B.Tech in Data Science',
@@ -109,15 +138,40 @@ export const DESIGNER_DATA = {
 
   creativeProjects: [
     {
+      id: 'blink-translator',
+      title: 'Blinkly — Morse Code Translator',
+      subtitle: 'AI-Powered Hands-Free Communication',
+      category: 'interactive',
+      categoryLabel: 'AI & ASSISTIVE TECH',
+      year: '2025',
+      src: '/images/projects/blinkly.png',
+      alt: 'Blinkly AI-Powered Hands-Free Morse Code Communication App',
+      tagline: 'AI-powered hands-free communication translating eye blinks to Morse code and live text with AI word predictions.',
+      summary:
+        'Built an AI-assisted hands-free communication web application that detects eye blinks via computer vision, translates intentional eye blinks into Morse code sequences in real time, and decodes them into text accompanied by AI-driven predictive text suggestions.',
+      tools: ['Next.js', 'Vercel', 'Computer Vision', 'Morse Code Engine', 'AI Predictions', 'TypeScript'],
+      tags: ['Computer Vision', 'Eye Blink Detection', 'Morse Code', 'Next.js', 'Vercel'],
+      githubUrl: 'https://github.com/johnkurian261/blink-translator',
+      liveUrl: 'https://blink-translator.vercel.app',
+      challenge: 'Enabling hands-free communication for individuals with limited mobility by accurately distinguishing deliberate Morse-code eye blinks from natural involuntary blinks.',
+      process: 'Implemented real-time facial landmark and eye aspect ratio (EAR) analysis, built a low-latency Morse state engine with custom timing thresholds, and integrated predictive AI word suggestions.',
+      outcome: 'Successfully deployed a responsive, zero-install web application on Vercel with high recognition accuracy and instantaneous visual feedback.',
+      metrics: [
+        { label: 'Deployment', value: 'Vercel Live' },
+        { label: 'Input Mode', value: 'Eye Blink AI' },
+        { label: 'Engine', value: 'Morse Code' },
+      ],
+    },
+    {
       id: 'lokha-animation',
       title: 'Lokha Inspired AI Animation',
       subtitle: 'Creative AI Video Experiment',
       category: 'ai-creative',
       categoryLabel: 'AI ANIMATION',
       year: '2024',
-      src: '/images/artworks/art-3.jpeg',
-      alt: 'Lokha Movie Inspired AI Animation',
-      tagline: 'An experimental AI animation inspired by the movie Lokha using Stable Diffusion and AI tools.',
+      src: '/videos/fire.mp4',
+      alt: 'Lokha Movie Inspired AI Animation Video',
+      tagline: 'An experimental AI animation inspired by the movie Lokha using Stable Diffusion and AI video generation tools.',
       summary:
         'Created an AI animation inspired by the visual atmosphere of the movie Lokha. Experimented with Stable Diffusion workflows, prompt structuring, and video generation tools to explore new creative storytelling methods.',
       tools: ['Stable Diffusion', 'Local AI Models', 'Video Generation Tools'],
@@ -134,9 +188,9 @@ export const DESIGNER_DATA = {
       category: 'design',
       categoryLabel: 'LOGO & IDENTITY',
       year: '2024',
-      src: '/images/artworks/art-7.png',
-      alt: 'Telei Official Logo and Brand Identity',
-      tagline: 'Official logo and visual identity designed as Telei Design Head.',
+      src: '/images/projects/telei-logo.jpg',
+      alt: 'Telei Official Metallic Logo and Brand Identity',
+      tagline: 'Official metallic logo and visual identity designed as Telei Design Head in Adobe Illustrator.',
       summary:
         'Designed the official Telei logo in Adobe Illustrator during my third year as Telei Design Head. Created clean, cohesive graphics for digital and print assets.',
       tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Canva'],
@@ -237,6 +291,9 @@ export const DESIGNER_DATA = {
   },
 
   hobbies: ['Cooking', 'Designing'],
+  projects: [] as DesignerProject[],
 };
+
+DESIGNER_DATA.projects = DESIGNER_DATA.creativeProjects;
 
 export default DESIGNER_DATA;

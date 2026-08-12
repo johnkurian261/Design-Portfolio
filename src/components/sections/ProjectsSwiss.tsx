@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, ChevronRight, X, Palette, Type, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronRight, X, Palette, Type, ExternalLink, Github, Globe } from 'lucide-react';
 import { Carousel_001, CoverflowProject } from '@/components/UI/Skiper47';
 import { DESIGNER_DATA, DesignerProject } from '@/data/designerData';
 
@@ -10,7 +10,7 @@ export function ProjectsSwiss() {
   const [selectedProject, setSelectedProject] = useState<DesignerProject | null>(null);
 
   const handleSelectCoverflow = (item: CoverflowProject) => {
-    const fullProject = DESIGNER_DATA.projects.find((p) => p.id === item.id);
+    const fullProject = DESIGNER_DATA.creativeProjects.find((p) => p.id === item.id);
     if (fullProject) {
       setSelectedProject(fullProject);
     } else {
@@ -18,25 +18,21 @@ export function ProjectsSwiss() {
         id: item.id,
         title: item.title,
         subtitle: item.subtitle,
-        category: 'ui-ux',
+        category: 'interactive',
         categoryLabel: item.category,
         year: item.year,
+        src: item.src,
+        alt: item.alt,
         tagline: item.tagline,
         summary: item.tagline,
-        challenge: 'Modernizing legacy interfaces while retaining essential functional cues.',
-        process: 'Executed iterative typography studies, vector heraldry grid alignments, and responsive CSS token systems.',
-        outcome: 'Achieved high clarity, accessible contrast ratios, and seamless multi-platform delivery.',
-        tags: item.tags || ['Design System', 'Editorial', 'UI/UX'],
-        colorPalette: [
-          { name: 'Swiss Black', hex: '#1a1c1c' },
-          { name: 'Signal Red', hex: '#ff375f' },
-          { name: 'Canvas White', hex: '#f9f9f9' },
-        ],
-        typeSystem: [
-          { role: 'Headlines', font: 'Hanken Grotesk', sample: 'Typography Specimen' },
-          { role: 'Labels & Code', font: 'Space Mono', sample: '01. INDEX ARCHIVE' },
-        ],
-        metrics: item.metrics || [{ label: 'Performance', value: '100%' }],
+        challenge: 'Developing intuitive, low-latency interfaces that solve real-world problems seamlessly.',
+        process: 'Iterative prototyping, algorithm optimization, and component testing across responsive viewports.',
+        outcome: 'Delivered an interactive, performant deployment with high usability and clarity.',
+        tools: item.tags || ['Next.js', 'Vercel', 'AI'],
+        tags: item.tags || ['Next.js', 'Vercel', 'AI'],
+        githubUrl: item.githubUrl,
+        liveUrl: item.liveUrl,
+        metrics: item.metrics || [{ label: 'Status', value: 'Live' }],
       });
     }
   };
@@ -117,32 +113,100 @@ export function ProjectsSwiss() {
                 </button>
               </div>
 
+              {/* Project Media Preview (Image or Looping Video) */}
+              {selectedProject.src && (
+                <div className="relative w-full h-56 sm:h-72 rounded-2xl overflow-hidden border border-white/10 shadow-lg bg-black/50">
+                  {selectedProject.src.endsWith('.mp4') || selectedProject.src.endsWith('.webm') ? (
+                    <video
+                      src={selectedProject.src}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={selectedProject.src}
+                      alt={selectedProject.alt || selectedProject.title}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                </div>
+              )}
+
+              {/* Action Buttons for Live App & GitHub */}
+              {(selectedProject.liveUrl || selectedProject.githubUrl) && (
+                <div className="flex flex-wrap items-center gap-3">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--text-primary)] text-[var(--surface)] font-mono text-xs font-bold hover:opacity-90 transition-all shadow-lg cursor-pointer"
+                    >
+                      <Globe className="w-4 h-4" />
+                      <span>OPEN LIVE PROJECT ({selectedProject.liveUrl.replace('https://', '')})</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-xs font-bold transition-all cursor-pointer"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>VIEW SOURCE CODE</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              )}
+
               {/* Tagline Box */}
               <div className="p-4 rounded-2xl bg-white/5 border-l-4 border-[var(--accent-red)] font-mono text-sm text-[var(--text-primary)]">
                 "{selectedProject.tagline}"
               </div>
 
+              {/* Summary */}
+              {selectedProject.summary && (
+                <div className="p-5 rounded-2xl bg-white/5 border border-white/10 text-sm text-[var(--text-secondary)] leading-relaxed font-['Inter']">
+                  {selectedProject.summary}
+                </div>
+              )}
+
               {/* Challenge & Process & Outcome */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-['Inter']">
-                <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
-                  <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">01 // THE CHALLENGE</span>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {selectedProject.challenge}
-                  </p>
+              {(selectedProject.challenge || selectedProject.process || selectedProject.outcome) && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-['Inter']">
+                  {selectedProject.challenge && (
+                    <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">01 // THE CHALLENGE</span>
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                        {selectedProject.challenge}
+                      </p>
+                    </div>
+                  )}
+                  {selectedProject.process && (
+                    <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">02 // THE PROCESS</span>
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                        {selectedProject.process}
+                      </p>
+                    </div>
+                  )}
+                  {selectedProject.outcome && (
+                    <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">03 // THE OUTCOME</span>
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                        {selectedProject.outcome}
+                      </p>
+                    </div>
+                  )}
                 </div>
-                <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
-                  <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">02 // THE PROCESS</span>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {selectedProject.process}
-                  </p>
-                </div>
-                <div className="space-y-2 p-5 rounded-2xl glass-chromatic">
-                  <span className="text-[10px] font-mono font-bold text-[var(--accent-red)] uppercase">03 // THE OUTCOME</span>
-                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {selectedProject.outcome}
-                  </p>
-                </div>
-              </div>
+              )}
 
               {/* Metrics Grid */}
               {selectedProject.metrics && (

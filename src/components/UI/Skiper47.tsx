@@ -26,23 +26,42 @@ export interface CoverflowProject {
   alt: string;
   tagline: string;
   tags?: string[];
+  githubUrl?: string;
+  liveUrl?: string;
   metrics?: { label: string; value: string }[];
 }
 
 const DEFAULT_COVERFLOW_ITEMS: CoverflowProject[] = [
+  {
+    id: 'blink-translator',
+    title: 'Blinkly — Morse Code Translator',
+    subtitle: 'AI-Powered Hands-Free Communication',
+    category: 'AI & Assistive Tech',
+    year: '2025',
+    src: '/images/projects/blinkly.png',
+    alt: 'Blinkly AI-Powered Hands-Free Morse Code Communication App',
+    tagline: 'AI-powered hands-free communication app translating eye blinks into Morse code and live text.',
+    tags: ['Next.js', 'Vercel', 'Eye Blink Vision', 'Morse Code', 'AI Prediction'],
+    githubUrl: 'https://github.com/johnkurian261/blink-translator',
+    liveUrl: 'https://blink-translator.vercel.app',
+    metrics: [
+      { label: 'Deployment', value: 'Vercel Live' },
+      { label: 'Input Mode', value: 'Eye Blink AI' },
+    ],
+  },
   {
     id: 'lokha-animation',
     title: 'Lokha Inspired AI Animation',
     subtitle: 'Creative AI Video Experiment',
     category: 'AI Animation',
     year: '2024',
-    src: '/images/artworks/art-3.jpeg',
-    alt: 'Lokha Movie Inspired AI Animation',
-    tagline: 'An experimental AI animation inspired by the movie Lokha using Stable Diffusion and AI tools.',
-    tags: ['Stable Diffusion', 'Animation', 'Prompt Crafting', 'Creative AI'],
+    src: '/videos/fire.mp4',
+    alt: 'Lokha Movie Inspired AI Animation Video',
+    tagline: 'An experimental AI animation inspired by the movie Lokha using Stable Diffusion and AI video generation tools.',
+    tags: ['Stable Diffusion', 'AI Video', 'Prompt Crafting', 'Creative AI'],
     metrics: [
       { label: 'Tool', value: 'Stable Diffusion' },
-      { label: 'Focus', value: 'Video Generation' },
+      { label: 'Format', value: 'Looping Video' },
     ],
   },
   {
@@ -51,8 +70,8 @@ const DEFAULT_COVERFLOW_ITEMS: CoverflowProject[] = [
     subtitle: 'College Event Design',
     category: 'Logo Design',
     year: '2024',
-    src: '/images/artworks/art-7.png',
-    alt: 'Telei Official Logo and Brand Identity',
+    src: '/images/projects/telei-logo.jpg',
+    alt: 'Telei Official Metallic Logo and Brand Identity',
     tagline: 'Official logo and visual identity designed as Telei Design Head in Adobe Illustrator.',
     tags: ['Illustrator', 'Logo Design', 'Photoshop', 'Canva'],
     metrics: [
@@ -247,17 +266,31 @@ export const Carousel_001 = ({
                       : 'border-[var(--border-hairline)] opacity-75 scale-95 hover:opacity-95'
                   )}
                 >
-                  {/* Image Frame */}
+                  {/* Media Frame (Image or Looping Video) */}
                   <div className="relative h-52 sm:h-60 w-full overflow-hidden rounded-t-3xl bg-black">
-                    <img
-                      className={cn(
-                        'h-full w-full object-cover transition-transform duration-700',
-                        isCurrent ? 'scale-105' : 'scale-100 grayscale brightness-90'
-                      )}
-                      src={item.src}
-                      alt={item.alt}
-                      loading="eager"
-                    />
+                    {item.src.endsWith('.mp4') || item.src.endsWith('.webm') ? (
+                      <video
+                        className={cn(
+                          'h-full w-full object-cover transition-transform duration-700',
+                          isCurrent ? 'scale-105' : 'scale-100 grayscale brightness-90'
+                        )}
+                        src={item.src}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                      />
+                    ) : (
+                      <img
+                        className={cn(
+                          'h-full w-full object-cover transition-transform duration-700',
+                          isCurrent ? 'scale-105' : 'scale-100 grayscale brightness-90'
+                        )}
+                        src={item.src}
+                        alt={item.alt}
+                        loading="eager"
+                      />
+                    )}
                     {/* Top Badge */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
                       <span className="px-3 py-1 text-[10px] font-mono tracking-widest uppercase rounded-full bg-black/80 text-white backdrop-blur-md border border-white/20">

@@ -97,7 +97,7 @@ export function ProjectsShowcase() {
                   {/* Color Ramp Swatches */}
                   <div className="relative z-10 flex items-center justify-between pt-2 border-t border-[var(--border-bento)]">
                     <div className="flex items-center gap-1.5">
-                      {project.colorPalette.map((c, i) => (
+                      {project.colorPalette?.map((c, i) => (
                         <span
                           key={i}
                           className="w-3 h-3 rounded-full border border-black/20 inline-block"
@@ -107,7 +107,7 @@ export function ProjectsShowcase() {
                       ))}
                     </div>
                     <span className="text-[10px] font-mono text-[var(--text-apple-sub)] uppercase">
-                      {project.metrics[0]?.value || 'SPEC'}
+                      {project.metrics?.[0]?.value || 'SPEC'}
                     </span>
                   </div>
                 </div>

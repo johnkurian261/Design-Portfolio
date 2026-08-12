@@ -126,18 +126,20 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
               </div>
 
               {/* Metrics Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {project.metrics.map((m, idx) => (
-                  <div key={idx} className="p-5 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] text-center space-y-1">
-                    <span className="text-2xl font-bold text-[var(--accent-primary)] block">
-                      {m.value}
-                    </span>
-                    <span className="text-xs font-mono text-[var(--text-apple-sub)] uppercase tracking-wider block">
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              {project.metrics && project.metrics.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {project.metrics.map((m, idx) => (
+                    <div key={idx} className="p-5 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] text-center space-y-1">
+                      <span className="text-2xl font-bold text-[var(--accent-primary)] block">
+                        {m.value}
+                      </span>
+                      <span className="text-xs font-mono text-[var(--text-apple-sub)] uppercase tracking-wider block">
+                        {m.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Problem & Outcome */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -167,45 +169,49 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           {/* Tab 2: Design Tokens */}
           {activeTab === 'design-system' && (
             <div className="space-y-8 animate-fadeIn">
-              <div className="space-y-4">
-                <h3 className="text-sm font-bold font-mono text-[var(--accent-primary)] uppercase tracking-wider">
-                  Color Ramp Palette Tokens
-                </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {project.colorPalette.map((c, idx) => (
-                    <div key={idx} className="p-4 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] space-y-3">
-                      <div
-                        className="h-16 rounded-xl border border-black/20"
-                        style={{ backgroundColor: c.hex }}
-                      />
-                      <div>
-                        <span className="text-xs font-bold text-[var(--text-apple-main)] block">{c.name}</span>
-                        <span className="text-[10px] font-mono text-[var(--text-apple-sub)] block">{c.hex}</span>
+              {project.colorPalette && project.colorPalette.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-bold font-mono text-[var(--accent-primary)] uppercase tracking-wider">
+                    Color Ramp Palette Tokens
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    {project.colorPalette.map((c, idx) => (
+                      <div key={idx} className="p-4 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] space-y-3">
+                        <div
+                          className="h-16 rounded-xl border border-black/20"
+                          style={{ backgroundColor: c.hex }}
+                        />
+                        <div>
+                          <span className="text-xs font-bold text-[var(--text-apple-main)] block">{c.name}</span>
+                          <span className="text-[10px] font-mono text-[var(--text-apple-sub)] block">{c.hex}</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              <div className="space-y-4">
-                <h3 className="text-sm font-bold font-mono text-[var(--accent-primary)] uppercase tracking-wider">
-                  Type System Hierarchy
-                </h3>
-                <div className="space-y-3">
-                  {project.typeSystem.map((t, idx) => (
-                    <div key={idx} className="p-5 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                      <div>
-                        <span className="text-xs font-mono text-[var(--accent-primary)] uppercase tracking-widest block font-bold">
-                          {t.role} — {t.font}
-                        </span>
-                        <span className="text-lg font-bold text-[var(--text-apple-main)] mt-1 block">
-                          {t.sample}
-                        </span>
+              {project.typeSystem && project.typeSystem.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-bold font-mono text-[var(--accent-primary)] uppercase tracking-wider">
+                    Type System Hierarchy
+                  </h3>
+                  <div className="space-y-3">
+                    {project.typeSystem.map((t, idx) => (
+                      <div key={idx} className="p-5 rounded-2xl bg-[var(--inner-bento)] border border-[var(--border-bento)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                        <div>
+                          <span className="text-xs font-mono text-[var(--accent-primary)] uppercase tracking-widest block font-bold">
+                            {t.role} — {t.font}
+                          </span>
+                          <span className="text-lg font-bold text-[var(--text-apple-main)] mt-1 block">
+                            {t.sample}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 

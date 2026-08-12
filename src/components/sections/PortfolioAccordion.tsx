@@ -71,8 +71,8 @@ const ACCORDION_ITEMS: AccordionItemData[] = [
       { label: 'Practice', value: 'Logo Design, Video Cuts, UI Layouts' },
     ],
     tags: ['Illustrator', 'Photoshop', 'Premiere Pro', 'DaVinci Resolve', 'Framer', 'Blender', 'Canva'],
-    imageSrc: '/images/artworks/art-7.png',
-    imageAlt: 'Telei Logo and Visual Design Work',
+    imageSrc: '/images/projects/telei-logo.jpg',
+    imageAlt: 'Telei Official Metallic Logo and Visual Design Work',
   },
   {
     id: 'ai-tools',
@@ -89,26 +89,26 @@ const ACCORDION_ITEMS: AccordionItemData[] = [
       { label: 'Creative Work', value: 'Prompt Engineering & AI Animations' },
     ],
     tags: ['ChatGPT', 'Claude', 'Antigravity', 'Odyssey AI', 'Stable Diffusion', 'Prompt Engineering'],
-    imageSrc: '/images/artworks/art-3.jpeg',
+    imageSrc: '/videos/fire.mp4',
     imageAlt: 'AI Animation Specimen inspired by Lokha',
   },
   {
     id: 'side-projects',
     number: '05',
     category: 'EXPERIMENTATION & BUILDING',
-    title: 'SIDE PROJECTS',
-    tagline: 'Turning new ideas into functional prototypes using Antigravity and AI.',
+    title: 'SIDE PROJECTS & APPS',
+    tagline: 'Turning new ideas into functional AI apps like Blinkly — hands-free Morse code translator.',
     description:
-      'Whenever I get a new idea, I usually start building it using AI tools like Antigravity. I enjoy experimenting with AI, design, automation, interactive websites, and creative coding. Not every project is a complete success, but each one helps me test new ideas and learn modern workflows.',
+      'Whenever I get a new idea, I build it using AI and modern web tools. A key project is Blinkly (Morse Code Translator), an AI-assisted web application that translates eye blinks into Morse code and live text with AI word predictions. I enjoy experimenting with computer vision, automation, interactive interfaces, and creative coding.',
     icon: Sparkles,
     highlights: [
-      { label: 'Tool of Choice', value: 'Antigravity & AI Accelerators' },
-      { label: 'Focus Areas', value: 'AI, Design, Automation, Web' },
-      { label: 'Philosophy', value: 'Rapid Prototypes & Honest Iteration' },
+      { label: 'Featured Project', value: 'Blinkly Morse Code AI' },
+      { label: 'Focus Areas', value: 'Computer Vision, AI, Web' },
+      { label: 'Deployment', value: 'Live on Vercel' },
     ],
-    tags: ['Antigravity', 'Automation', 'Interactive Web', 'Creative Coding'],
-    imageSrc: '/images/artworks/art-6.jpg',
-    imageAlt: 'Interactive Side Project Prototypes',
+    tags: ['Blinkly', 'Computer Vision', 'Morse Code', 'Next.js', 'Vercel'],
+    imageSrc: '/images/projects/blinkly.png',
+    imageAlt: 'Blinkly AI-Powered Hands-Free Morse Code Communication App',
   },
   {
     id: 'hobbies',
@@ -270,15 +270,26 @@ export function PortfolioAccordion() {
                             </div>
                           </div>
 
-                          {/* Right Image Specimen */}
+                          {/* Right Media Specimen (Image or Looping Video) */}
                           {item.imageSrc && (
                             <div className="lg:col-span-5 h-48 sm:h-56 w-full rounded-2xl overflow-hidden border border-[var(--border-hairline)] bg-black relative shadow-lg">
-                              <img
-                                src={item.imageSrc}
-                                alt={item.imageAlt || item.title}
-                                className="w-full h-full object-cover"
-                                loading="lazy"
-                              />
+                              {item.imageSrc.endsWith('.mp4') || item.imageSrc.endsWith('.webm') ? (
+                                <video
+                                  src={item.imageSrc}
+                                  autoPlay
+                                  loop
+                                  muted
+                                  playsInline
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <img
+                                  src={item.imageSrc}
+                                  alt={item.imageAlt || item.title}
+                                  className="w-full h-full object-cover"
+                                  loading="lazy"
+                                />
+                              )}
                               <div className="absolute bottom-2 left-2 right-2 px-3 py-1.5 rounded-xl bg-black/75 backdrop-blur-md text-[10px] font-mono text-white/80 border border-white/10 flex items-center justify-between">
                                 <span>{item.title} SPECIMEN</span>
                                 <span className="text-[#FF2E2E]">0{item.number}</span>

@@ -10,8 +10,6 @@ interface NavbarSwissProps {
   variant?: AnimationVariant;
   start?: AnimationStart;
   blur?: boolean;
-  trailEnabled?: boolean;
-  onToggleTrail?: () => void;
 }
 
 export function NavbarSwiss({
@@ -19,8 +17,6 @@ export function NavbarSwiss({
   variant = 'circle',
   start = 'center',
   blur = true,
-  trailEnabled = true,
-  onToggleTrail,
 }: NavbarSwissProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -36,7 +32,7 @@ export function NavbarSwiss({
     { label: 'Projects', href: '#projects' },
     { label: 'Specimens', href: '#gallery' },
     { label: 'About & Skills', href: '#about-experience' },
-    { label: 'Leadership', href: '#leadership' },
+    { label: 'Experience', href: '#leadership' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -69,19 +65,14 @@ export function NavbarSwiss({
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-2.5 group shrink-0"
+          className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
         >
-          <motion.div
-            animate={{ scale: isScrolled ? 0.92 : 1.0 }}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--text-primary)] text-[var(--surface)] font-mono font-bold flex items-center justify-center text-xs sm:text-[13px] hover:opacity-85 transition-opacity shadow-md shrink-0"
-          >
+          <div className="w-8 h-8 rounded-full bg-[var(--text-primary)] text-[var(--surface)] flex items-center justify-center font-bold text-xs shadow-md transition-transform group-hover:scale-105">
             JK
-          </motion.div>
-
+          </div>
           <AnimatePresence>
             {!isScrolled && (
               <motion.div
-                key="brand-full-text"
                 initial={{ opacity: 0, width: 0 }}
                 animate={{ opacity: 1, width: 'auto' }}
                 exit={{ opacity: 0, width: 0 }}
@@ -112,29 +103,8 @@ export function NavbarSwiss({
           ))}
         </nav>
 
-        {/* Right: Controls (Code Trail Toggle + Theme Toggle + Contained Resume Button) */}
+        {/* Right: Controls (Theme Toggle + Contained Resume Button) */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* Top Code Cursor Trail Toggle Button */}
-          {onToggleTrail && (
-            <button
-              type="button"
-              onClick={onToggleTrail}
-              aria-pressed={trailEnabled}
-              aria-label="Toggle code cursor trail"
-              className="hidden sm:flex items-center gap-1.5 px-3 h-8 sm:h-9 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-container)] hover:border-[var(--text-primary)] text-[10.5px] font-mono tracking-wider text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer shadow-sm"
-            >
-              <span className="font-bold text-[10px]">TRAIL</span>
-              <span
-                className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                  trailEnabled
-                    ? 'bg-[#FF1F1F] shadow-[0_0_8px_rgba(255,31,31,0.85)]'
-                    : 'border border-[var(--text-muted)] bg-transparent'
-                }`}
-              />
-              <span className="font-semibold text-[10px]">{trailEnabled ? 'ON' : 'OFF'}</span>
-            </button>
-          )}
-
           {/* Theme Toggle Button */}
           <ThemeToggleButton
             className="rounded-full h-8 sm:h-9 px-3 text-xs shrink-0"
@@ -164,49 +134,27 @@ export function NavbarSwiss({
         </div>
       </motion.div>
 
-      {/* Mobile Dynamic Island Dropdown Menu */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: -10 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-            className="pointer-events-auto fixed top-20 left-4 right-4 max-w-sm mx-auto glass-chromatic rounded-3xl p-5 space-y-4 shadow-2xl z-50 border border-[var(--border-hairline)]"
+            initial={{ opacity: 0, y: -15, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -15, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto absolute top-20 left-4 right-4 p-5 rounded-3xl border border-[var(--border-hairline)] bg-[var(--glass-bg)] backdrop-blur-3xl md:hidden z-50 shadow-2xl flex flex-col gap-3 font-mono text-sm"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3 text-xs font-semibold text-[var(--text-primary)]">
-              <span>Navigation</span>
-              <button
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-[var(--text-primary)]"
+                className="py-2.5 px-4 rounded-xl hover:bg-[var(--surface-container)] text-[var(--text-primary)] transition-colors flex items-center justify-between"
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <nav className="flex flex-col space-y-2 text-sm font-medium">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2 border-b border-[var(--border-hairline)] text-[var(--text-primary)] hover:text-[#FF1F1F] transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenResume();
-              }}
-              className="w-full swiss-button py-3 text-xs flex items-center justify-center gap-2 rounded-full cursor-pointer shadow-lg font-mono font-bold"
-            >
-              <FileText className="w-4 h-4" />
-              <span>VIEW CURRICULUM VITAE</span>
-            </button>
+                <span>{link.label}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+              </a>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>

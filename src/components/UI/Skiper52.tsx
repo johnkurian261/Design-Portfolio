@@ -15,17 +15,24 @@ export interface Skiper52Image {
 
 const DEFAULT_IMAGES: Skiper52Image[] = [
   {
-    src: "/images/artworks/art-7.png",
-    alt: "Telei Official Logo Design and Visual Identity",
+    src: "/images/projects/blinkly.png",
+    alt: "Blinkly AI-Powered Hands-Free Morse Code Translator",
+    title: "Blinkly Morse AI",
+    category: "Next.js & AI Vision",
+    code: "# AI-APP-01",
+  },
+  {
+    src: "/images/projects/telei-logo.jpg",
+    alt: "Telei Official Metallic Logo Design and Visual Identity",
     title: "Telei Logo Design",
     category: "Adobe Illustrator",
     code: "# DESIGN-01",
   },
   {
-    src: "/images/artworks/art-3.jpeg",
-    alt: "Lokha Inspired AI Animation Experiment",
+    src: "/videos/fire.mp4",
+    alt: "Lokha Inspired AI Animation Video Experiment",
     title: "Lokha AI Animation",
-    category: "Stable Diffusion",
+    category: "Stable Diffusion & Video AI",
     code: "# AI-02",
   },
   {
@@ -199,16 +206,30 @@ export const HoverExpand_001 = ({
                     )}
                   </AnimatePresence>
 
-                  {/* Artwork Image */}
-                  <img
-                    src={image.src}
-                    alt={image.alt}
-                    className={cn(
-                      "w-full h-full object-cover transition-transform duration-700 rounded-3xl",
-                      isActive ? "scale-105" : "grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100"
-                    )}
-                    loading="lazy"
-                  />
+                  {/* Artwork Image or Looping Video */}
+                  {image.src.endsWith('.mp4') || image.src.endsWith('.webm') ? (
+                    <video
+                      src={image.src}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className={cn(
+                        "w-full h-full object-cover transition-transform duration-700 rounded-3xl",
+                        isActive ? "scale-105" : "grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100"
+                      )}
+                    />
+                  ) : (
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className={cn(
+                        "w-full h-full object-cover transition-transform duration-700 rounded-3xl",
+                        isActive ? "scale-105" : "grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100"
+                      )}
+                      loading="lazy"
+                    />
+                  )}
                 </motion.div>
               );
             })}
@@ -248,11 +269,23 @@ export const HoverExpand_001 = ({
               </div>
 
               <div className="max-h-[65vh] overflow-hidden bg-black/60 flex items-center justify-center p-4">
-                <img
-                  src={modalImage.src}
-                  alt={modalImage.alt}
-                  className="max-h-[60vh] w-auto object-contain rounded-2xl shadow-xl"
-                />
+                {modalImage.src.endsWith('.mp4') || modalImage.src.endsWith('.webm') ? (
+                  <video
+                    src={modalImage.src}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    className="max-h-[60vh] w-auto object-contain rounded-2xl shadow-xl"
+                  />
+                ) : (
+                  <img
+                    src={modalImage.src}
+                    alt={modalImage.alt}
+                    className="max-h-[60vh] w-auto object-contain rounded-2xl shadow-xl"
+                  />
+                )}
               </div>
 
               <div className="p-6 space-y-2 bg-[var(--surface-container)] rounded-b-3xl">

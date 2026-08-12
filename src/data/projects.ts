@@ -85,6 +85,18 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Mobile App', 'UI/UX', 'Telemetry HUD', 'Figma']
   },
   {
+    id: 'blink-translator',
+    title: 'Blinkly — Morse Code Translator',
+    subtitle: 'AI-Powered Hands-Free Communication',
+    category: 'ui-ux',
+    categoryLabel: 'AI & ASSISTIVE APPS',
+    imageUrl: '/images/projects/blinkly.png',
+    colSpan: 'col-span-1 md:col-span-2 lg:col-span-3',
+    year: '2025',
+    description: 'AI-assisted hands-free communication app translating eye blinks and facial cues into Morse code sequences and live text with AI word predictions. Live on Vercel and open-source on GitHub.',
+    tags: ['Computer Vision', 'Eye Blink Detection', 'Morse Code', 'Next.js', 'Vercel']
+  },
+  {
     id: 'vande-bharat-ui',
     title: 'Vande Bharat Express Booking UI',
     subtitle: 'Indian Railways Mobile Experience',

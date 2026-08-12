@@ -26,7 +26,23 @@ export function PortfolioPreloader({
   const [isDone, setIsDone] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
+  const handleDismiss = () => {
+    setIsDone(true);
+    try {
+      sessionStorage.setItem('portfolio_preloaded', 'true');
+    } catch {}
+    onComplete?.();
+  };
+
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem('portfolio_preloaded') === 'true') {
+        setIsDone(true);
+        onComplete?.();
+        return;
+      }
+    } catch {}
+
     setDimension({ width: window.innerWidth, height: window.innerHeight });
 
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,32 +53,39 @@ export function PortfolioPreloader({
     };
 
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+
+    // Hard fallback safety timer (max 1.8s)
+    const fallbackTimer = setTimeout(() => {
+      handleDismiss();
+    }, 1800);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   useEffect(() => {
+    if (isDone) return;
+
     if (prefersReducedMotion) {
-      const timer = setTimeout(() => {
-        setIsDone(true);
-        onComplete?.();
-      }, 700);
-      return () => clearTimeout(timer);
+      handleDismiss();
+      return;
     }
 
     if (index === WORDS.length - 1) {
       const timer = setTimeout(() => {
-        setIsDone(true);
-        onComplete?.();
-      }, 700);
+        handleDismiss();
+      }, 400);
       return () => clearTimeout(timer);
     }
 
     const timer = setTimeout(() => {
       setIndex((prev) => prev + 1);
-    }, 360);
+    }, 220);
 
     return () => clearTimeout(timer);
-  }, [index, prefersReducedMotion, onComplete]);
+  }, [index, prefersReducedMotion, isDone]);
 
   // SVG curved path for organic curtain lift
   const initialPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height} Q${dimension.width / 2} ${dimension.height + 300} 0 ${dimension.height} L0 0`;
@@ -93,7 +116,8 @@ export function PortfolioPreloader({
               delay: 0.2,
             },
           }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between items-center bg-[#050505] text-[#FFFFFF] select-none pointer-events-auto overflow-hidden font-['Inter']"
+          onClick={handleDismiss}
+          className="fixed inset-0 z-[100] flex flex-col justify-between items-center bg-[#050505] text-[#FFFFFF] select-none pointer-events-auto overflow-hidden font-['Inter'] cursor-pointer"
         >
           {/* Top Header Colophon in Preloader */}
           <div className="w-full max-w-7xl mx-auto px-6 pt-8 flex items-center justify-between font-mono text-xs text-[#888888]">
