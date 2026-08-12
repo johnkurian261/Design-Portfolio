@@ -32,15 +32,6 @@ export function FooterSwiss() {
             >
               <Github className="w-4 h-4" />
             </a>
-            <a
-              href={DESIGNER_DATA.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 border border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--text-primary)] hover:text-[var(--surface)] transition-colors rounded-full text-[var(--text-primary)] shadow-sm"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
             <button
               onClick={scrollToTop}
               className="p-2 border border-[var(--border-hairline)] bg-[var(--surface)] hover:bg-[var(--text-primary)] hover:text-[var(--surface)] transition-colors rounded-full cursor-pointer text-[var(--text-primary)] shadow-sm"
@@ -55,22 +46,22 @@ export function FooterSwiss() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-2">
             <span className="text-[var(--text-primary)] font-bold uppercase tracking-wider block">
-              01 // CORE SPECIFICATIONS
+              01 // FOCUS & RIGOR
             </span>
             <p className="text-xs text-[var(--text-secondary)] font-['SF_Pro_Text','Inter',sans-serif] leading-relaxed">
-              Rooted in the International Typographic Style (Swiss Design). Mathematical grid logic, systemic architecture, and high-impact editorial brutalism.
+              Combining technology, creativity, design, and artificial intelligence through practical side projects.
             </p>
           </div>
 
           <div className="space-y-2">
             <span className="text-[var(--text-primary)] font-bold uppercase tracking-wider block">
-              02 // MOTION & DESIGN TOKENS
+              02 // EXPERIMENTS & STACK
             </span>
             <ul className="space-y-1 text-[var(--text-secondary)]">
-              <li>• Interactive 3D Coverflow</li>
-              <li>• Expandable Accordion Specimens</li>
-              <li>• Kinetic Typography & 3D Tilt</li>
-              <li>• Light / Dark View Transitions</li>
+              <li>• Python, Java, HTML, CSS, C</li>
+              <li>• Illustrator, Photoshop, Framer</li>
+              <li>• Stable Diffusion & AI Tools</li>
+              <li>• Antigravity Side Projects</li>
             </ul>
           </div>
 
@@ -81,8 +72,6 @@ export function FooterSwiss() {
             <p className="text-[var(--text-secondary)] leading-relaxed">
               {DESIGNER_DATA.email}
               <br />
-              {DESIGNER_DATA.phone}
-              <br />
               {DESIGNER_DATA.location}
             </p>
           </div>
@@ -92,7 +81,7 @@ export function FooterSwiss() {
               04 // COLOPHON
             </span>
             <p className="text-xs text-[var(--text-secondary)] font-['SF_Pro_Text','Inter',sans-serif] leading-relaxed">
-              Typography set in SF Pro Display, SF Pro Text, SF Mono & Bebas Neue. Crafted with Next.js 14, React Server Components, and Framer Motion.
+              Crafted with Next.js 14, React, Tailwind CSS, and Framer Motion.
             </p>
           </div>
         </div>

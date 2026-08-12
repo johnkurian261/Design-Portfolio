@@ -75,24 +75,6 @@ export function ContactSwiss() {
                 <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
 
-              <a
-                href={`tel:${DESIGNER_DATA.phone.replace(/\s+/g, '')}`}
-                className="flex items-center justify-between p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-container)] hover:border-[var(--text-primary)] group transition-all shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[var(--surface-container-high)] text-[var(--text-primary)]">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-[var(--text-muted)] block">VOICE SIGNAL</span>
-                    <span className="font-bold text-[var(--text-primary)]">
-                      {DESIGNER_DATA.phone}
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
               <div className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-container)] shadow-sm">
                 <div className="p-2 rounded-xl bg-[var(--surface-container-high)] text-[var(--text-primary)]">
                   <MapPin className="w-4 h-4" />
@@ -100,7 +82,7 @@ export function ContactSwiss() {
                 <div>
                   <span className="text-[10px] text-[var(--text-muted)] block">GEOGRAPHIC BASE</span>
                   <span className="font-bold text-[var(--text-primary)]">
-                    {DESIGNER_DATA.location} (09°58'N 76°17'E)
+                    {DESIGNER_DATA.location}
                   </span>
                 </div>
               </div>
@@ -115,17 +97,7 @@ export function ContactSwiss() {
                 className="swiss-button-outline px-4 py-2.5 text-xs flex items-center gap-2 flex-1 justify-center rounded-full"
               >
                 <Github className="w-4 h-4" />
-                <span>GITHUB</span>
-              </a>
-
-              <a
-                href={DESIGNER_DATA.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="swiss-button-outline px-4 py-2.5 text-xs flex items-center gap-2 flex-1 justify-center rounded-full"
-              >
-                <Linkedin className="w-4 h-4" />
-                <span>LINKEDIN</span>
+                <span>GITHUB REPOSITORY</span>
               </a>
             </div>
           </div>
