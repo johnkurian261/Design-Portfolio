@@ -84,6 +84,8 @@
     background-color: var(--surface);
     color: var(--text-primary);
     letter-spacing: -0.01em;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
@@ -94,7 +96,22 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-overflow-scrolling: touch;
     transition: background-color 0.3s ease, color 0.3s ease;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  button, a, input, textarea, select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iPhone auto-zoom on input focus */
+  @media screen and (max-width: 640px) {
+    input, textarea, select {
+      font-size: 16px !important;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {

@@ -41,7 +41,7 @@ export function NavbarSwiss({
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none p-3.5 sm:p-5">
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none px-3 sm:px-5 pt-[max(12px,env(safe-area-inset-top))] pb-3.5 sm:pb-5">
       {/* Prominent, Beautifully Centered Dynamic Island Capsule */}
       <motion.div
         layout

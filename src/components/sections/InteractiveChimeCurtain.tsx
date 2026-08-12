@@ -378,6 +378,23 @@ export function InteractiveChimeCurtain() {
     }
   }, [soundEnabled, prefersReducedMotion, initAudio]);
 
+  // iOS Safari AudioContext Unlock on first user touch anywhere
+  useEffect(() => {
+    const unlockAudio = () => {
+      initAudio();
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('pointerdown', unlockAudio);
+    };
+
+    window.addEventListener('touchstart', unlockAudio, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlockAudio, { passive: true, once: true });
+
+    return () => {
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('pointerdown', unlockAudio);
+    };
+  }, [initAudio]);
+
   // Reduced motion detection
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -773,7 +790,7 @@ export function InteractiveChimeCurtain() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.5 }}
-        className="w-full max-w-7xl mx-auto px-6 sm:px-12 pb-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] sm:text-xs text-[#777777] tracking-widest uppercase z-10"
+        className="w-full max-w-7xl mx-auto px-6 sm:px-12 pb-[max(24px,env(safe-area-inset-bottom))] pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] sm:text-xs text-[#777777] tracking-widest uppercase z-10"
       >
         {/* Left: Quick Jump Links */}
         <div className="flex items-center gap-4 sm:gap-6 text-[#999999]">
