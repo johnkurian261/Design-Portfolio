@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --surface: #050505;
+    --surface-dim: #000000;
+    --surface-bright: #121212;
+    --surface-container-lowest: #000000;
+    --surface-container-low: #080808;
+    --surface-container: #101010;
+    --surface-container-high: #181818;
+    --surface-container-highest: #222222;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --text-muted: #666666;
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.30);
+
+    /* Apple SF Pro Typography System */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-headline: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+    --font-mono-swiss: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    /* Apple Dark Blue Glass Tokens */
+    --glass-bg: rgba(16, 18, 24, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-glow: rgba(10, 132, 255, 0.18);
+    --glass-specular: rgba(255, 255, 255, 0.25);
+
+    /* Universal Token Aliases */
+    --text-apple-main: #ffffff;
+    --text-apple-sub: #aaaaaa;
+    --inner-bento: #101010;
+    --border-bento: rgba(255, 255, 255, 0.12);
+    --accent-primary: #ffffff;
+    --accent-muted: rgba(255, 255, 255, 0.08);
+  }
+
+  .light {
+    --surface: #f7f7f8;
+    --surface-dim: #efeff1;
+    --surface-bright: #ffffff;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f4f4f6;
+    --surface-container: #ffffff;
+    --surface-container-high: #eaecef;
+    --surface-container-highest: #dfe2e6;
+    --text-primary: #050505;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --border-hairline: rgba(0, 0, 0, 0.10);
+    --border-strong: rgba(0, 0, 0, 0.25);
+
+    /* Apple SF Pro Typography System */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-headline: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+    --font-mono-swiss: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    /* Apple Light Blue Glass Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(10, 132, 255, 0.15);
+    --glass-glow: rgba(10, 132, 255, 0.08);
+    --glass-specular: rgba(255, 255, 255, 0.6);
+
+    /* Universal Token Aliases */
+    --text-apple-main: #050505;
+    --text-apple-sub: #555555;
+    --inner-bento: #ffffff;
+    --border-bento: rgba(0, 0, 0, 0.10);
+    --accent-primary: #050505;
+    --accent-muted: rgba(0, 0, 0, 0.05);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono-swiss);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Apple-Grade Blue Glassmorphism Containers & Specular Reflections */
+.glass-chromatic {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 45px -10px rgba(0, 0, 0, 0.18),
+    0 0 30px -5px var(--glass-glow),
+    inset 0 1px 1.5px 0 var(--glass-specular);
+  transition: all 0.3s ease;
+}
+
+.dark .glass-chromatic {
+  box-shadow: 
+    0 20px 50px -10px rgba(0, 0, 0, 0.92),
+    0 0 35px -5px rgba(10, 132, 255, 0.15),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.28);
+}
+
+.glass-chromatic:hover {
+  border-color: var(--border-strong);
+  box-shadow: 
+    0 25px 60px -10px rgba(0, 0, 0, 0.3),
+    0 0 45px -5px var(--glass-glow),
+    inset 0 1px 2px 0 var(--glass-specular);
+}
+
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  font-family: var(--font-mono-swiss);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  box-shadow: 
+    0 4px 20px -2px rgba(0, 0, 0, 0.12),
+    0 0 15px -3px var(--glass-glow),
+    inset 0 1px 1px 0 var(--glass-specular);
+}
+
+/* Responsive Action Buttons - Minimal & Ultra-Premium */
+.swiss-button {
+  background: var(--text-primary);
+  color: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-family: var(--font-mono-swiss);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.12);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.swiss-button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.25);
+}
+
+.swiss-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.swiss-button-outline {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 9999px;
+  font-family: var(--font-mono-swiss);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.swiss-button-outline:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  background: var(--surface-container-high);
+  transform: translateY(-1px);
+}
+
+.swiss-button-outline:active {
+  transform: translateY(0) scale(0.98);
+}
