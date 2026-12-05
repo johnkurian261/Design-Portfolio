@@ -245,7 +245,7 @@ export const DESIGNER_DATA = {
       category: 'design',
       categoryLabel: 'LOGO & BRANDING',
       year: '2024',
-      src: '/images/projects/ksrtc-sree-suraksha.png',
+      src: '/images/work/ksrtc-seal.webp',
       alt: 'Official Emblem & Logo for KSRTC Sree Suraksha Bus Initiative',
       tagline: 'Official circular seal and logo designed for Kerala State Road Transport Corporation’s (KSRTC) Sree Suraksha women safety bus initiative.',
       summary:
