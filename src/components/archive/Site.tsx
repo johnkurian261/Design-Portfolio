@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import { SiteHeader } from './SiteHeader';
 import { Hero } from './Hero';
 import { Work } from './Work';
-import { Drawings } from './Drawings';
 import { Experience } from './Experience';
 import { About } from './About';
 import { Contact } from './Contact';
@@ -23,7 +22,6 @@ export function Site() {
       <main>
         <Hero onOpenResume={openResume} />
         <Work />
-        <Drawings />
         <Experience />
         <About />
         <Contact />
@@ -36,7 +34,6 @@ export function Site() {
           </p>
           <nav aria-label="Footer">
             <a href="#work">Work</a>
-            <a href="#drawings">Drawings</a>
             <a href="#contact">Contact</a>
             <a href="https://github.com/johnkurian261" target="_blank" rel="noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
             <a href="#top">Back to top</a>

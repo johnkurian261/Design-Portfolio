@@ -7,7 +7,6 @@ import { Code } from './Code';
 
 const LINKS = [
   { label: 'Work', href: '#work' },
-  { label: 'Drawings', href: '#drawings' },
   { label: 'Experience', href: '#experience' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
