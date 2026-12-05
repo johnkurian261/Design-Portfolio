@@ -43,11 +43,11 @@ const DEFAULT_IMAGES: Skiper52Image[] = [
     code: "# WEB-03",
   },
   {
-    src: "/images/artworks/art-2.jpeg",
-    alt: "Video Editing in Premiere Pro and DaVinci Resolve",
-    title: "Video Editing Cuts",
-    category: "Premiere Pro",
-    code: "# VIDEO-04",
+    src: "/images/projects/ksrtc-sree-suraksha.png",
+    alt: "Official Emblem & Logo Design for KSRTC Sree Suraksha Bus Initiative",
+    title: "KSRTC Sree Suraksha Logo",
+    category: "Adobe Illustrator",
+    code: "# LOGO-04",
   },
   {
     src: "/images/artworks/art-5.jpeg",
@@ -57,11 +57,11 @@ const DEFAULT_IMAGES: Skiper52Image[] = [
     code: "# PROJ-05",
   },
   {
-    src: "/images/artworks/art-6.jpg",
-    alt: "Blender 3D Geometry and Material Studies",
-    title: "Blender 3D Study",
-    category: "Blender",
-    code: "# 3D-06",
+    src: "/images/projects/water-dispenser.png",
+    alt: "Designed a leak-proof gravity water dispenser featuring an automatic internal sealing valve for standard 20-liter water cans using Autodesk Fusion 360.",
+    title: "Water Dispenser CAD",
+    category: "Fusion 360",
+    code: "# CAD-06",
   },
   {
     src: "/images/artworks/art-4.jpeg",
