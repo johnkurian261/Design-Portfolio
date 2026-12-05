@@ -138,6 +138,21 @@ export const DESIGNER_DATA = {
 
   creativeProjects: [
     {
+      id: 'zap-camera',
+      title: 'Zap. — Android camera app',
+      subtitle: 'Film, digicam and 3D camera looks, developed on the phone',
+      category: 'interactive',
+      categoryLabel: 'ANDROID APP',
+      year: '2026',
+      src: '/images/work/zap-stage-6.webp',
+      alt: 'A photo developed by Zap. on a Galaxy S21, with its yellow date stamp',
+      tagline: 'A native Android camera with 25 film, digicam, disposable, instant and camcorder looks, all developed on the phone.',
+      summary:
+        'Zap. is a native Android camera app built with Jetpack Compose, CameraX and an OpenGL ES 3.0 live viewfinder, with a CPU still-development pipeline and on-device AI depth for 3D wigglegrams. All processing runs on the phone, and the app has no network permission.',
+      tools: ['Kotlin', 'Jetpack Compose', 'CameraX', 'OpenGL ES 3.0', 'On-device depth model'],
+      tags: ['Android', 'Camera', 'Image processing'],
+    },
+    {
       id: 'blink-translator',
       title: 'Blinkly — Morse Code Translator',
       subtitle: 'AI-Powered Hands-Free Communication',

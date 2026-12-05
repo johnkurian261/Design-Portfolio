@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { Code } from './Code';
+import { ScrollLine } from './ScrollLine';
 
 const LINKS = [
   { label: 'Work', href: '#work' },
@@ -67,6 +68,7 @@ export function SiteHeader({ onOpenResume }: { onOpenResume: () => void }) {
           <button type="button" onClick={() => { setOpen(false); onOpenResume(); }}>Résumé</button>
         </nav>
       </div>
+      <ScrollLine />
     </header>
   );
 }

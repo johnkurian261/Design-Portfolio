@@ -51,10 +51,10 @@ Every fact comes from `src/data/designerData.ts`, the README or the old componen
 
 1. **KSRTC image.** The KSRTC entry pointed at `ksrtc-sree-suraksha.png`, which is actually a screenshot of an old card showing a marker drawing. The entry now shows the real seals, `ksrtc-2.png` (Sree Suraksha) and `ksrtc-logo.png` (a second seal reading "Priyadharshini"). Please confirm both are yours and how to label the second. The Sree Suraksha seal spells "COPERATION"; worth fixing in the artwork if it is still in use.
 2. **"Official" KSRTC work.** The old copy called it the official emblem with KSRTC as the client. The new copy says it is a seal for the initiative and keeps the facts, but please confirm whether KSRTC adopted it.
-3. **Drawings section.** The theyyam "poli" artwork, the marker drawing and the AI swordsman were in the old site's images. They are now shown as personal work. Please confirm they are yours. The old site used the poli artwork as the picture for "Framer layout studies"; that entry now has no picture.
+3. **Drawings section.** Removed: John confirmed the three drawings are not his work. Their images are deleted from the repo.
 4. **LinkedIn.** The data file has `linkedin.com/in/johnkurian261`, and older components have `linkedin.com/in/john-kurian-4475903a0`. Neither was on the live page, so neither is shown. Tell me the right one to add it.
 5. **Phone.** `+91 94000 00000` in the data file looks like a placeholder. It is not shown.
-6. **The camera and drawing Android app** (CollectionScreen, CameraWheelSelector, ValkyrieCanvasView) is not in the portfolio's data or assets, so it is not on the page. Send screenshots and a few facts and it can become entry 08, with the photographic layout the brief describes.
+6. **The camera app** is now entry 01, Zap. (see Round 2). The drawing app (Valkyrie) is left out: its only screenshots are test scribbles.
 7. **Résumé PDF.** `public/resume.pdf` is unchanged. The on-page résumé sheet uses the same facts.
 
 ## Removed from the page (files kept)
@@ -64,7 +64,7 @@ The preloader, Lenis smooth scroll, the scroll progress bar, the glass backgroun
 ## Files
 
 - Changed: `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/globals.css`, `src/app/not-found.tsx`, `src/data/designerData.ts` (KSRTC image path)
-- New: `src/components/archive/*` (About, Code, Contact, Drawings, Experience, Film, Hero, LineStudy, ResumeSheet, SectionHead, Site, SiteHeader, Work), `src/lib/morse.ts`, `src/app/icon.svg`, `public/og.png`, `public/images/work/*.webp` (optimised copies, 6 to 140 KB each), `public/hairline/seal.html`, `hairline/seal.js` (the figure's source), `docs/redesign/*`
+- New: `src/components/archive/*` (About, Code, Contact, Experience, Film, Hero, LineStudy, ResumeSheet, SectionHead, Site, SiteHeader, Work), `src/lib/morse.ts`, `src/app/icon.svg`, `public/og.png`, `public/images/work/*.webp` (optimised copies, 6 to 140 KB each), `public/hairline/seal.html`, `hairline/seal.js` (the figure's source), `docs/redesign/*`
 
 ## Skills and tools actually used
 
@@ -80,7 +80,7 @@ The preloader, Lenis smooth scroll, the scroll progress bar, the glass backgroun
 
 - `next build`: passes, type check included. The home page is static, 102 KB first-load JS.
 - No horizontal overflow at 360, 390, 768, 1024, 1440 or 1920. No console errors.
-- Interaction tests: the key decodes "HI" by mouse and "K" by keyboard; the résumé sheet opens and closes on Escape; the theme toggle switches; the drawing lightbox opens; the contact form shows both errors and focuses the first. Every in-page anchor resolves; Blinkly live, its GitHub repo and the GitHub profile return 200.
+- Interaction tests: the key decodes "HI" by mouse and "K" by keyboard; the résumé sheet opens and closes on Escape; the theme toggle switches; the contact form shows both errors and focuses the first. Every in-page anchor resolves; Blinkly live, its GitHub repo and the GitHub profile return 200.
 - Lighthouse on the production build (local): mobile 96 performance, 100 accessibility, 100 best practices, 100 SEO (LCP 2.7s, CLS 0.01); desktop 98, 100, 100, 100 (LCP 0.6s, CLS 0.09).
 
 ## Known limits
@@ -89,3 +89,19 @@ The preloader, Lenis smooth scroll, the scroll progress bar, the glass backgroun
 - The scroll-linked turn of the KSRTC seals uses CSS scroll timelines, which Safari and Firefox do not support yet; there the seals simply sit still.
 - Sound on the key needs a tap first on iOS (browser rule).
 - Lighthouse scores were measured on localhost; Vercel's numbers will differ a little.
+
+
+## Round 2 (6 December 2026)
+
+Asked for: remove the three drawings (not John's), add the camera app, add interactive scroll animation in the spirit of deckerj.com and slsh.studio, push the whole site further.
+
+What the references taught, without copying either: deckerj inks a paragraph word by word as it is read and pins a section while its stages change; slsh lets work cards and a closing object carry the page, with a live Kerala clock. Here those become parts of the Morse archive rather than borrowed looks.
+
+- **Zap. (entry 01).** The Android camera app, from its own repo (README, release notes, focus-validation report). The signature is a darkroom: one real frame from John's desk on the Galaxy S21 (25 Nov 2026, 23:36), pinned while the page scrolls through the six passes of Zap.'s still pipeline (sensor, colour, lens, noise, resolution, export), using the six images the app saved at each pass. Passes 4 and 5 left this frame unchanged, and the page says so. Facts: 25 presets in five groups (drawn as a proportional strip), 55 LUTs, Compose, CameraX, OpenGL ES 3.0, on-device depth, no network permission, v2.5.0 pre-release, 3 to 4 s develop time. No link: the Zapcam repo is private, so its APK link would 404. Not used: the app's bundled sample photos (they may be third-party), personal selfies, anything from the Dazz research folders.
+- **Statement.** A paragraph under the hero that inks word by word as it comes up the screen, linking to Zap., Blinkly and the dispenser.
+- **Scroll line.** The header's bottom edge fills with a red line as the page is read.
+- **One reveal.** Pictures rise and settle as they enter (CSS view timeline; Chrome and Edge, off with reduced motion, visible everywhere else).
+- **The close.** The name in Morse alone, set across the page; its letters light in order and finish exactly at the bottom of the page. Kerala time in the footer.
+- Nothing pins the page or takes over the wheel: the darkroom is a tall section with a sticky child, scrolled normally.
+
+Checks: build passes (104 KB first load). Lighthouse mobile 97 / 100 / 100 / 100 (LCP 2.5 s, CLS 0.013), desktop 98 / 97 / 100 / 100 before the contrast fix (the dimmed statement words now stay at 3:1 or better). Sloplint with render: 0 FAIL, 0 REFLEX. No horizontal overflow and no console errors at 360, 390, 768, 1024, 1440 and 1920. Key, résumé sheet, Escape and theme toggle still work.

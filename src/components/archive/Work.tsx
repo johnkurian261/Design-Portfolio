@@ -1,5 +1,7 @@
 import { DESIGNER_DATA } from '@/data/designerData';
 import { Code } from './Code';
+import { Facts, No, Title, Tools } from './parts';
+import { Zap } from './Zap';
 import { Film } from './Film';
 import { LineStudy } from './LineStudy';
 import { SectionHead } from './SectionHead';
@@ -9,45 +11,6 @@ const byId = (id: string) => {
   if (!p) throw new Error(`missing project ${id}`);
   return p;
 };
-
-function No({ n }: { n: string }) {
-  return (
-    <p className="entry__no t-num" aria-hidden="true">
-      {n}
-      <Code text={n} />
-    </p>
-  );
-}
-
-function Facts({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="entry__facts">
-      {items.map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function Tools({ list }: { list: string[] }) {
-  return (
-    <ul className="tools" aria-label="Tools">
-      {list.map((t) => <li key={t}>{t}</li>)}
-    </ul>
-  );
-}
-
-function Title({ title, year, sub, id }: { title: string; year: string; sub: string; id?: string }) {
-  return (
-    <div className="entry__title">
-      <h3 className="t-h3" id={id}>{title}</h3>
-      <p className="t-meta">{year}, {sub}</p>
-    </div>
-  );
-}
 
 export function Work() {
   const blinkly = byId('blink-translator');
@@ -63,12 +26,14 @@ export function Work() {
       <span id="projects" aria-hidden="true" />
       <div className="wrap">
         <SectionHead id="work-title" title="Work, filed" code="WORK">
-          Seven pieces from 2024 and 2025: a tool, two marks, an animation, a mechanism and two sets of studies.
+          Eight pieces from 2024 to 2026: a camera app, a tool, two marks, an animation, a mechanism and two sets of studies.
         </SectionHead>
 
-        {/* 01 · Blinkly */}
+        <Zap />
+
+        {/* 02 · Blinkly */}
         <article className="entry e-blinkly grid" id="blinkly" aria-labelledby="t-blinkly">
-          <No n="01" />
+          <No n="02" />
           <div className="entry__body">
             <div className="entry__title">
               <h3 className="t-h3" id="t-blinkly">Blinkly turns eye blinks into text</h3>
@@ -98,7 +63,7 @@ export function Work() {
 
         {/* 02 · KSRTC */}
         <article className="entry e-ksrtc grid" aria-labelledby="t-ksrtc">
-          <No n="02" />
+          <No n="03" />
           <div className="entry__text">
             <Title id="t-ksrtc" title="Sree Suraksha seal for KSRTC" year={ksrtc.year} sub="logo and identity" />
             <p className="t-body">
@@ -129,7 +94,7 @@ export function Work() {
               <figcaption className="t-meta">Telei 25 posters, as they ran on the event&apos;s Instagram.</figcaption>
             </figure>
             <div className="telei-band__text">
-              <No n="03" />
+              <No n="04" />
               <Title id="t-telei" title="Telei, the college event’s mark" year={telei.year} sub="logo and identity" />
               <p className="t-body">
                 In my third year I became Telei Design Head. I drew the event&apos;s official logo in Illustrator and made the graphics for its print and digital material.
@@ -141,7 +106,7 @@ export function Work() {
 
         {/* 04 · Lokha */}
         <article className="entry e-lokha grid" aria-labelledby="t-lokha">
-          <No n="04" />
+          <No n="05" />
           <div className="entry__text">
             <Title id="t-lokha" title="An animation after Lokha" year={lokha.year} sub="AI animation" />
             <p className="t-body">
@@ -153,8 +118,8 @@ export function Work() {
         </article>
 
         {/* 05 · Water dispenser */}
-        <article className="entry e-water grid" aria-labelledby="t-water">
-          <No n="05" />
+        <article className="entry e-water grid" id="water" aria-labelledby="t-water">
+          <No n="06" />
           <div className="entry__text">
             <Title id="t-water" title="A water can that does not spill" year={water.year} sub="CAD and mechanical design" />
             <p className="t-body">
@@ -176,7 +141,7 @@ export function Work() {
 
         {/* 06 · Web and AI experiments */}
         <article className="entry e-web grid" aria-labelledby="t-web">
-          <No n="06" />
+          <No n="07" />
           <div className="entry__text">
             <Title id="t-web" title="Side projects: an idea, then a build" year={web.year} sub="web and AI experiments" />
             <p className="t-body">{DESIGNER_DATA.sideProjects.summary}</p>
@@ -192,7 +157,7 @@ export function Work() {
 
         {/* 07 · Framer */}
         <article className="entry e-framer grid" aria-labelledby="t-framer">
-          <No n="07" />
+          <No n="08" />
           <div className="entry__text">
             <Title id="t-framer" title="Layout studies in Framer" year={framer.year} sub="web design" />
             <p className="t-body">Portfolio concepts and layout experiments in Framer, working out balance, responsive structure and type.</p>

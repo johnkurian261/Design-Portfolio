@@ -8,7 +8,8 @@ import { Experience } from './Experience';
 import { About } from './About';
 import { Contact } from './Contact';
 import { ResumeSheet } from './ResumeSheet';
-import { Code } from './Code';
+import { Statement } from './Statement';
+import { Outro, KeralaTime } from './Outro';
 
 export function Site() {
   const cv = useRef<HTMLDialogElement>(null);
@@ -21,17 +22,18 @@ export function Site() {
       <SiteHeader onOpenResume={openResume} />
       <main>
         <Hero onOpenResume={openResume} />
+        <Statement />
         <Work />
         <Experience />
         <About />
         <Contact />
       </main>
       <footer className="site-footer">
+        <div className="wrap">
+          <Outro />
+        </div>
         <div className="wrap site-footer__bar">
-          <p className="wordmark">
-            <span>John Kurian</span>
-            <Code text="JK" />
-          </p>
+          <KeralaTime />
           <nav aria-label="Footer">
             <a href="#work">Work</a>
             <a href="#contact">Contact</a>
