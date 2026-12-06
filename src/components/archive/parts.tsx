@@ -33,9 +33,11 @@ export function Tools({ list }: { list: string[] }) {
 
 export function Title({ title, year, sub, id }: { title: string; year: string; sub: string; id?: string }) {
   return (
-    <div className="entry__title">
-      <h3 className="t-h3" id={id}>{title}</h3>
-      <p className="t-meta">{year}, {sub}</p>
-    </div>
+    <>
+      <p className="caption">{year}, {sub}</p>
+      <div className="entry__title">
+        <h3 className="t-h3" id={id}>{title}</h3>
+      </div>
+    </>
   );
 }

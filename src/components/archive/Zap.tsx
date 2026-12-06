@@ -44,8 +44,8 @@ export function Zap() {
             <div className="zap__title">
               <img className="zap__icon" src="/images/work/zap-icon.webp" width={56} height={56} alt="" />
               <div className="entry__title">
+                <p className="caption">2026, Android camera app</p>
                 <h3 className="t-h3" id="t-zap">Zap., a film camera that lives in a phone</h3>
-                <p className="t-meta">2026, Android camera app</p>
               </div>
             </div>
             <p className="t-lede">
@@ -71,6 +71,9 @@ export function Zap() {
                   />
                 ))}
               </div>
+              <span className="sfx" aria-hidden="true" data-on={stage === 0 || stage === STAGES.length - 1}>
+                {stage === STAGES.length - 1 ? 'Zap.' : 'Click'}
+              </span>
               <figcaption className="zap__count" aria-hidden="true">
                 <span className="t-num">{String(stage + 1).padStart(2, '0')}</span>
                 <span className="zap__of">of 06, {STAGES[stage].name.toLowerCase()}</span>

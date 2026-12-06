@@ -10,6 +10,7 @@ import { Contact } from './Contact';
 import { ResumeSheet } from './ResumeSheet';
 import { Statement } from './Statement';
 import { Outro, KeralaTime } from './Outro';
+import { Panels } from './Panels';
 
 export function Site() {
   const cv = useRef<HTMLDialogElement>(null);
@@ -44,6 +45,7 @@ export function Site() {
         </div>
       </footer>
       <ResumeSheet ref={cv} />
+      <Panels />
     </>
   );
 }

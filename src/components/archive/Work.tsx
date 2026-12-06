@@ -36,8 +36,8 @@ export function Work() {
           <No n="02" />
           <div className="entry__body">
             <div className="entry__title">
+              <p className="caption">{blinkly.year}, computer vision and web</p>
               <h3 className="t-h3" id="t-blinkly">Blinkly turns eye blinks into text</h3>
-              <p className="t-meta">{blinkly.year}, computer vision and web</p>
             </div>
             <figure>
               <div className="plate shot">

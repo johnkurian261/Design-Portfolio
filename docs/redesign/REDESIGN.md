@@ -105,3 +105,16 @@ What the references taught, without copying either: deckerj inks a paragraph wor
 - Nothing pins the page or takes over the wheel: the darkroom is a tall section with a sticky child, scrolled normally.
 
 Checks: build passes (104 KB first load). Lighthouse mobile 97 / 100 / 100 / 100 (LCP 2.5 s, CLS 0.013), desktop 98 / 97 / 100 / 100 before the contrast fix (the dimmed statement words now stay at 3:1 or better). Sloplint with render: 0 FAIL, 0 REFLEX. No horizontal overflow and no console errors at 360, 390, 768, 1024, 1440 and 1920. Key, résumé sheet, Escape and theme toggle still work.
+
+## Round 3: comic style (6 December 2026)
+
+Asked for: "scroll driven comic style". Built on top of the archive rather than replacing it.
+
+- **Opening strip.** Under the hero, a three-panel strip holds still while the page scrolls, and each panel is drawn in turn: the KSRTC seal ("I study data science in Kerala, and I design."), the Telei posters ("I draw logos and posters."), and a photo Zap. developed ("And when an idea will not leave me alone, I build it.") with a "Snap" sound effect. It replaces the paragraph that inked word by word.
+- **Projects as comic pages.** Every picture and every fact box is a panel: an ink frame and a hard drop shadow (vermilion on the dark bands). Panels pop in, in reading order, as each page scrolls in (IntersectionObserver; skipped with reduced motion; everything is drawn without script).
+- **Lettering.** The year and kind of each piece sit in a yellow caption box over its title; fact labels are captions tucked into their panel's corner.
+- **Speech bubble.** The signal key's read-out is a bubble that points at the key.
+- **Sound effects.** The Zap. darkroom shows "Click" on the first pass and "Zap." on the finished print.
+- **Halftone.** Printed dots behind the opening strip and inside the darkroom.
+
+Checks: build passes (105 KB first load). Sloplint with render: 0 FAIL, 0 REFLEX. Lighthouse mobile 93 / 100 / 100 / 100, desktop 98 / 100 / 100 / 100. No overflow or console errors at 360 to 1920. Key, résumé and theme still work.

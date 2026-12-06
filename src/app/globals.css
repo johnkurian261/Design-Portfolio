@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a design archive where every piece is filed under its name in Morse, the code Blinkly reads from a blink" · vibe: "filed, exact, signalling, a little playful" · paper: #ecece7 · ink: #121212 · accent: vermilion #e5361a (signal on) · faces: Archivo (width axis 62 to 125 carries hierarchy), JetBrains Mono (Morse readout only) · posture: light, dark on request · scroll: a red line on the header, a paragraph that inks as it is read, the Zap. darkroom pinned through six passes, one picture reveal, the name in Morse lighting at the close; nothing moves the page itself · axes: light/grotesk-wide/chromatic-vermilion · hero: the name set wide over its own Morse, beside a key the visitor can signal on · redesign: full · built: the project */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a design archive where every piece is filed under its name in Morse, the code Blinkly reads from a blink" · vibe: "filed, exact, signalling, a little playful" · paper: #ecece7 · ink: #121212 · accent: vermilion #e5361a (signal on) · faces: Archivo (width axis 62 to 125 carries hierarchy), JetBrains Mono (Morse readout only) · posture: light, dark on request · comic: pictures and facts are panels with an ink frame and a hard drop, year lines are yellow caption boxes, the key speaks in a bubble, the darkroom prints its sound effects, halftone dots behind the opening strip; the opening strip holds while its three panels are drawn; panels pop in page by page as they scroll in · scroll: a red line on the header, the Zap. darkroom pinned through six passes, one picture reveal, the name in Morse lighting at the close; nothing moves the page itself · axes: light/grotesk-wide/chromatic-vermilion · hero: the name set wide over its own Morse, beside a key the visitor can signal on · redesign: full · built: the project */
 /* critique: the old page was a centred name in a navy dot-wave, glass pills and tracked capitals; this one is a catalogue: wide type, hairline rules, one red signal, and the work set large */
 /* Hallmark · dropped #projects, #gallery, #about-experience, #leadership · nav links renamed to #work, #about and #experience; the old ids stay on the page as anchors */
 /* Hallmark · dropped input[type=email], button[type=button] · the form now writes the email in the visitor's own mail app, which already holds their address; the topic chips became one select */
@@ -7,7 +7,7 @@
 /* Hallmark · swapped art-1.jpeg, blinkly.png, telei-logo.jpg, art-5.jpeg, art-8.jpg, water-dispenser.png for webp copies in /images/work; ksrtc-sree-suraksha.png was a screenshot of another card, replaced by the real seal; art-4.jpeg duplicated the Telei mark */
 /* Hallmark · waive 39b · the signal key is a 120px round key on purpose · it is the signature control, and the small 40px buttons are tools beside it */
 /* Hallmark · waive 59 · the 111px gap sits inside the work section · it is the Telei band, an entry gap rather than a section gap */
-/* Hallmark · waive 25 · the statement is set at display size, 28 to 60px · at that size 24ch is a display measure, not body prose */
+/* Hallmark · waive 71 · the yellow caption box over each title, as in 2026, Android camera app, belongs to that title and sits tight to it · it is the comic caption, not the end of the section above */
 /* answered: F8 one scroll pattern, the Zap. darkroom; the seal turn and the one picture reveal are scroll-linked details; 54 no eyebrows, catalogue numbers are figures in the body face; 64 mono is the material only in the Morse readout */
 
 /* ---------- tokens ---------- */
@@ -48,6 +48,13 @@
   --blinkly-ground: #0b1520;
   --seal-paper: #fbfbf8;
   --zap-ground: #0e0c0b;
+  --caption: #f5cf3e;
+  --caption-ink: #121212;
+  --halftone: rgb(239 77 46 / 0.32);
+  --halftone-night: rgb(236 236 231 / 0.07);
+  --panel-line: 3px;
+  --panel-drop: 7px;
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --print-paper: #f4f2ec;
 
   --font-sans: var(--font-archivo), 'Archivo', ui-sans-serif, sans-serif;
@@ -588,29 +595,84 @@ figcaption { margin-top: 12px; }
   .e-blinkly .shot__code { --unit: 6px; left: 12px; bottom: 10px; }
 }
 
-/* ---------- statement: the archive in one paragraph, inked as it is read ---------- */
-.statement { padding-block: clamp(72px, 10vw, 160px) clamp(16px, 3vw, 40px); }
-.statement__text { --p: 1; }
-.statement p {
-  font-size: clamp(28px, 4.1vw, 60px);
-  line-height: 1.12;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variation-settings: 'wdth' 108;
-  max-width: 24ch;
+/* ---------- the strip: the archive in three panels, drawn one at a time while it holds still ---------- */
+.strip { position: relative; isolation: isolate; }
+.strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--halftone) 1.3px, transparent 1.7px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(160deg, transparent 20%, black 60%, transparent 100%);
+  mask-image: linear-gradient(160deg, transparent 20%, black 60%, transparent 100%);
+  pointer-events: none;
+}
+.strip__run { height: calc(100svh + 2 * 55svh); }
+.strip__stick {
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  display: grid;
+  align-items: center;
+  padding-block: clamp(24px, 4vh, 48px);
+}
+.strip__panels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.25fr);
+  gap: clamp(12px, 1.6vw, 24px);
+  height: min(100%, 680px);
+}
+.strip__panel {
+  position: relative;
+  min-height: 0;
+  background: var(--plate);
+  border: var(--panel-line) solid var(--ink);
+  border-radius: 3px;
+  box-shadow: var(--panel-drop) var(--panel-drop) 0 var(--ink);
+  transition: opacity 260ms var(--ease), transform 560ms var(--pop);
+}
+.strip__panel:nth-child(2) { margin-top: clamp(24px, 6vh, 72px); }
+.strip__panel[data-on='false'] .sfx { visibility: hidden; }
+.strip__panel[data-on='false'] { opacity: 0; transform: translate(-12px, 40px) rotate(-3deg) scale(0.92); }
+.strip__panel img { width: 100%; height: 100%; object-fit: cover; }
+.strip__panel:nth-child(2) img { object-position: 50% 78%; }
+.strip__panel img[data-fit='contain'] { object-fit: contain; padding: 12% 10% 22%; background: var(--seal-paper); }
+.strip__caption {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  max-width: 88%;
+  padding: 8px 12px;
+  background: var(--caption);
+  color: var(--caption-ink);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(16px, 1.55vw, 24px);
+  line-height: 1.2;
+  font-weight: 600;
+  font-variation-settings: 'wdth' 92;
   overflow-wrap: break-word;
   min-width: 0;
-  text-wrap: pretty;
 }
-.statement .w { opacity: clamp(0.48, (var(--p) * 1.3 - var(--k)) * 14 + 0.48, 1); }
-.statement a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--signal);
-  text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.12em;
+.strip__sfx { top: auto; bottom: 8%; right: 6%; padding: 4px 16px 8px; font-size: clamp(32px, 4vw, 64px); background: var(--caption); color: var(--band-dark-ink); -webkit-text-stroke: 0; border: var(--panel-line) solid var(--band-dark-ink); border-radius: 3px; }
+
+@media (max-width: 860px) {
+  .strip__run { height: calc(100svh + 2 * 45svh); }
+  .strip__panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr); height: calc(100svh - 64px - 8vh); }
+  .strip__panel:nth-child(2) { margin-top: 0; }
+  .strip__panel:nth-child(3) { grid-column: 1 / -1; }
+  .strip__caption { font-size: 15px; padding: 4px 8px 8px; }
 }
-.statement a:hover { color: var(--signal-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .strip__panel[data-on='false'] { opacity: 1; transform: none; }
+  .strip__run { height: auto; }
+  .strip__stick { position: static; height: auto; padding-block: 64px; }
+  .strip__panels { height: clamp(420px, 70vh, 680px); }
+}
 
 /* ---------- 01 Zap.: the darkroom ---------- */
 .e-zap { padding-top: 0; }
@@ -714,25 +776,123 @@ figcaption { margin-top: 12px; }
   .zap__bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
 }
 
-/* ---------- one reveal: pictures come up as they enter ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .e-blinkly .shot,
-    .telei-band__mark,
-    .telei-band__posters img,
-    .e-lokha .film,
-    .e-water .plate,
-    .e-web .tall .plate {
-      animation: develop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-  }
+/* ---------- the comic: every picture is a panel, every page pops in panel by panel ---------- */
+.e-blinkly .shot,
+.seal,
+.telei-band__mark,
+.telei-band__posters img,
+.e-lokha .film,
+.e-water iframe,
+.e-water .plate,
+.e-web .tall .plate,
+.entry:not(.e-zap) .entry__facts > div {
+  border: var(--panel-line) solid var(--ink);
+  border-radius: 3px;
+  box-shadow: var(--panel-drop) var(--panel-drop) 0 var(--ink);
 }
-@keyframes develop {
-  from { opacity: 0.2; transform: translateY(40px) scale(0.97); }
-  to { opacity: 1; transform: none; }
+.telei-band__mark,
+.telei-band__posters img { border-color: var(--band-ink); box-shadow: var(--panel-drop) var(--panel-drop) 0 var(--band-signal); }
+.telei-band__mark { padding: 8px; }
+.zap__frame { border: var(--panel-line) solid var(--band-ink); box-shadow: var(--panel-drop) var(--panel-drop) 0 var(--band-signal); }
+
+/* facts as captioned panels */
+.entry:not(.e-zap) .entry__facts > div { background: var(--plate); padding: 16px 20px 20px; }
+.entry:not(.e-zap) .entry__facts dt {
+  display: inline-block;
+  margin: -16px 0 12px -20px;
+  padding: 4px 12px;
+  background: var(--caption);
+  color: var(--caption-ink);
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-weight: 600;
 }
+
+/* the year line over a title is the comic's caption box */
+.caption {
+  font-size: 14px;
+  line-height: 1.4;
+  font-variation-settings: 'wdth' 82;
+  justify-self: start;
+  padding: 4px 12px;
+  background: var(--caption);
+  color: var(--caption-ink);
+  border: 2px solid var(--ink);
+  font-weight: 600;
+}
+.zap .caption,
+.telei-band .caption { border-color: var(--band-ink); color: var(--caption-ink); }
+
+/* halftone in the darkroom */
+.zap {
+  background-image: radial-gradient(circle, var(--halftone-night) 1.3px, transparent 1.7px);
+  background-size: 9px 9px;
+}
+
+/* the signal key speaks in a bubble */
+.key__readout {
+  position: relative;
+  padding: 16px 20px;
+  background: var(--plate);
+  border: var(--panel-line) solid var(--ink);
+  border-radius: 28px;
+  box-shadow: var(--panel-drop) var(--panel-drop) 0 var(--ink);
+}
+.key__readout::before,
+.key__readout::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+.key__readout::before { left: -19px; margin-top: -12px; border-width: 12px 19px 12px 0; border-color: transparent var(--ink) transparent transparent; }
+.key__readout::after { left: -13px; margin-top: -8px; border-width: 8px 13px 8px 0; border-color: transparent var(--plate) transparent transparent; }
+
+/* sound effects in the darkroom: the shutter, then the finished print */
+.zap__print { position: relative; }
+.sfx {
+  position: absolute;
+  top: 4%;
+  right: 2%;
+  z-index: 2;
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 125;
+  color: var(--caption);
+  -webkit-text-stroke: 3px var(--band-dark-ink);
+  paint-order: stroke fill;
+  transform: rotate(-9deg);
+  transition: opacity var(--fast) var(--ease), transform 420ms var(--pop);
+  pointer-events: none;
+}
+.js .sfx[data-on='false'] { opacity: 0; transform: rotate(-9deg) scale(0.4); }
+
+/* panels pop in, in reading order, as their page arrives (only when motion is welcome; see Panels.tsx) */
+.js :is(
+  .e-blinkly .shot, .seal, .telei-band__mark, .telei-band__posters img, .e-lokha .film,
+  .e-water iframe, .e-water .plate, .e-web .tall .plate, .entry:not(.e-zap) .entry__facts > div
+):not([data-in='true']) {
+  opacity: 0;
+  transform: translate(-10px, 36px) rotate(-2.5deg) scale(0.94);
+}
+.js :is(
+  .e-blinkly .shot, .seal, .telei-band__mark, .telei-band__posters img, .e-lokha .film,
+  .e-water iframe, .e-water .plate, .e-web .tall .plate, .entry:not(.e-zap) .entry__facts > div
+) {
+  transition: opacity 260ms var(--ease), transform 560ms var(--pop);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+@media (max-width: 860px) {
+  :root { --panel-drop: 4px; }
+  .key__readout::before,
+  .key__readout::after { display: none; }
+}
+
 
 /* ---------- experience ---------- */
 .rows { border-top: 1px solid var(--rule-strong); }
@@ -915,6 +1075,5 @@ figcaption { margin-top: 12px; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .statement .w { opacity: 1; }
   .outro__marks i { background: var(--signal); }
 }
